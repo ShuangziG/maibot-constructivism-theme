@@ -174,12 +174,12 @@ class ConstructivistThemePlugin(MaiBotPlugin):
         ap = self.config.appearance
         variant = self._variant()
         style_tag = (
-            f'\n<style id="{STYLE_ID}" data-plugin="github.ShuangziG.constructivist-theme">\n'
+            f'\n<style id="{STYLE_ID}" data-plugin="maibot-constructivism-theme">\n'
             f"{self._build_style(variant, ap.wedge, ap.motion)}</style>"
         )
         script_src = load_theme_js()
         script_tag = (
-            f'\n<script id="{SCRIPT_ID}" data-plugin="github.ShuangziG.constructivist-theme">\n'
+            f'\n<script id="{SCRIPT_ID}" data-plugin="maibot-constructivism-theme">\n'
             f"{script_src}</script>"
             if script_src
             else ""

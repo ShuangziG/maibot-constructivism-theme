@@ -68,6 +68,82 @@ img[class*='rounded-[50%]'],
   backdrop-filter: none !important;
 }
 
+/* ============ 0b. 液态玻璃归零（手机端底部那层「透明塑料」的来源） ============ */
+/* 宿主「现代」风格把手机端底部 dock、实时状态条、搜索键、聊天页浮动工具条、
+ * 搜索面板等一律做成 .m-glass / .m-glass-menu / .m-glass-mobile：
+ *   半透明渐变底（--m-glass-bg）+ 内缘高光与外轮廓线（box-shadow）
+ *   + conic 描边（::before）+ backdrop-filter。
+ * 上面那条规则只关掉了 backdrop-filter，渐变底、高光与描边都还在 ——
+ * 所以手机端底部仍是一块「透明塑料」。这里把整层压平：实底纸面 + 2px 墨线 +
+ * 直角，不留半透明、不留高光、不留投影（弹层自己的 6px 硬投影归 10-controls）。
+ *
+ * 变量也一并清掉：宿主的 ::before 描边吃 --m-glass-rim-*，清成 transparent 后
+ * 描边自然消失；不改 content 是为了不误伤同时挂 .dashboard-button 的元素
+ * （15-chamfer 的 ::before 要留着铺填充色）。 */
+.m-glass,
+.m-glass-menu,
+.m-glass-mobile {
+  --m-glass-filter: none !important;
+  --m-glass-menu-filter: none !important;
+  --m-glass-bg: none !important;
+  --m-glass-menu-bg: none !important;
+  --m-glass-shadow: none !important;
+  --m-glass-outer-line: transparent !important;
+  --m-glass-tail-top: transparent !important;
+  --m-glass-tail-bottom: transparent !important;
+  --m-glass-rim-top: transparent !important;
+  --m-glass-rim-corner: transparent !important;
+  --m-glass-rim-side: transparent !important;
+  --m-glass-rim-corner-b: transparent !important;
+  --m-glass-rim-bottom: transparent !important;
+  --m-glass-press-glow: transparent !important;
+  --m-lens-bg: none !important;
+  --m-lens-shadow: none !important;
+  --m-dock-platter-bg: var(--cv-paper-2) !important;
+  --m-dock-platter-shadow: none !important;
+
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background-color: var(--cv-panel) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border: 2px solid var(--cv-ink) !important;
+  border-radius: 0 !important;
+  filter: none !important;
+}
+/* 抬起态的「镜片」：它的 ::before 描边色值是写死的（不吃变量），只能整块撤掉 */
+.m-glass-lens,
+.m-dock-platter {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background-color: var(--cv-paper-2) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+.m-glass-lens::before,
+.m-glass-lens::after {
+  content: none !important;
+}
+
+/* 手机端底部 dock：当前页签 = 红底白字（与侧栏当前项、列表选中行同一套标记），
+ * 滑动指示块与按压光晕是玻璃的零件，整块撤掉。 */
+[data-mobile-tab='true'][data-active='true'] {
+  background: var(--cv-wedge) !important;
+  color: var(--cv-on-wedge) !important;
+  font-weight: 800 !important;
+}
+[data-mobile-tab='true'][data-active='true'] svg {
+  color: var(--cv-on-wedge) !important;
+}
+[data-mobile-tab-indicator='true'],
+[data-liquid-dock-glow='true'] {
+  display: none !important;
+}
+[data-liquid-dock-hover='true'] {
+  background: var(--cv-paper-2) !important;
+}
+
 /* ============ 1. 侧栏：墨柱（两套配色恒深） ============ */
 [data-observation-sidebar='true'] {
   background: var(--cv-side-bg) !important;

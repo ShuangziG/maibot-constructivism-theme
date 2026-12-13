@@ -4,6 +4,29 @@
 > 版本号遵循「只加不改」的兼容原则：1.0.0 没有改动任何配置项名称，
 > `config.toml` 只需把 `config_version` 改成新版本号，其余字段原样可用。
 
+## v1.1.0（2026-12-13）
+
+> 两件事：**仓库与插件 id 改名**；**手机端底部栏的风格与其余部件统一**。
+> 配置项没增没删；`config_version` 可同步到 `1.1.0`（不同步也能正常加载）。
+
+### 改名
+
+- 仓库：`ShuangziG/maibot-constructivist-theme` → `ShuangziG/maibot-constructivism-theme`
+- 插件 id：`github.ShuangziG.constructivist-theme` → `maibot-constructivism-theme`
+- 同步更新：`_manifest.json` 的四条链接、注入标签的 `data-plugin`、README 里的图片与克隆地址。
+- 注入用的 `style` / `script` 元素 id 保持原样，卸载与重新注入的逻辑不受影响。
+
+### 修复
+
+- 手机端底部栏与其余部件风格统一：底色、描边、圆角、阴影、选中态与图标颜色都对齐到主题。
+- 桌面端不受影响。
+
+### 兼容性
+
+- 五个外观开关（accent / paper / wedge / density / motion）的名称与取值都没变。
+- 插件 id 变了：部署目录名随之改成 `maibot-constructivism-theme`，`config.toml` 跟着目录一起搬，设置不丢；
+  请在改名后确认目录里没有第二份同主题插件，避免重复注入。
+
 ## v1.0.1（2026-12-12）
 
 > 一件事：**把深色模式下两处「看着正常、其实没生效」修掉**。

@@ -16,11 +16,11 @@
 
 **浅色 · 米纸**
 
-<a href="https://raw.githubusercontent.com/ShuangziG/maibot-constructivist-theme/main/docs/images/webui-home.png"><img src="https://raw.githubusercontent.com/ShuangziG/maibot-constructivist-theme/main/docs/images/webui-home.png" width="880" alt="构成主义主题下的 MaiBot WebUI 首页（浅色 · 米纸）"></a>
+<a href="https://raw.githubusercontent.com/ShuangziG/maibot-constructivism-theme/main/docs/images/webui-home.png"><img src="https://raw.githubusercontent.com/ShuangziG/maibot-constructivism-theme/main/docs/images/webui-home.png" width="880" alt="构成主义主题下的 MaiBot WebUI 首页（浅色 · 米纸）"></a>
 
 **深色 · 炭黑**
 
-<a href="https://raw.githubusercontent.com/ShuangziG/maibot-constructivist-theme/main/docs/images/webui-dark.png"><img src="https://raw.githubusercontent.com/ShuangziG/maibot-constructivist-theme/main/docs/images/webui-dark.png" width="880" alt="构成主义主题下的 MaiBot WebUI 首页（深色 · 炭黑）"></a>
+<a href="https://raw.githubusercontent.com/ShuangziG/maibot-constructivism-theme/main/docs/images/webui-dark.png"><img src="https://raw.githubusercontent.com/ShuangziG/maibot-constructivism-theme/main/docs/images/webui-dark.png" width="880" alt="构成主义主题下的 MaiBot WebUI 首页（深色 · 炭黑）"></a>
 
 ## 安装
 
@@ -30,7 +30,7 @@
 `bots/<bot_id>/plugins/`，或共享 `modules/MaiBot/plugins/`）：
 
 ```
-git clone https://github.com/ShuangziG/maibot-constructivist-theme
+git clone https://github.com/ShuangziG/maibot-constructivism-theme
 ```
 
 ## 使用
@@ -97,7 +97,7 @@ MaiBot 1.4.0 ~ 1.4.99，插件 SDK 2.0.0 ~ 2.99.99。
 **Evil双子**
 
 - GitHub：<https://github.com/ShuangziG>
-- 问题反馈：<https://github.com/ShuangziG/maibot-constructivist-theme/issues>
+- 问题反馈：<https://github.com/ShuangziG/maibot-constructivism-theme/issues>
 
 ## 开源协议
 
