@@ -5,14 +5,16 @@
  * 宿主管线把 token 写在 html 行内样式上，故覆盖一律 !important。
  */
 
-/* 字体栈：正文常规字重保证可读，标题/数字/眉标走超粗。
- * 西文/数字用 Bahnschrift（DIN 几何窄粗体，Win10+ 自带）——比 Arial Black 紧凑，
- * 更接近构成主义海报的窄体粗黑字；Arial Black 作回退。
- * **不要放 Impact**：它只有 Regular 字重，中英文混排时回退链会断。
- * font-synthesis:none 禁止浏览器把 900 合成出来 —— 中文字体（雅黑）最粗只到 Bold，
- * 合成超粗会让笔画粘连发糊。 */
+/* 三角字体分工（et_fonts.py 内嵌 WOFF2，不依赖网络或系统另装字体）：
+ *   --cv-display  Russo One 方肩重字 / 站酷庆科黄油体：只给品牌字标、页标题、状态大字；
+ *   --cv-heavy    Oswald 窄体工业字：给数字、编号、西文眉标与海报刻字；
+ *                 （沿用旧变量名，历史规则和宿主看板 token 仍指向这一槽位。）
+ *   --cv-base     正文、表格内容、输入、按钮与中文小标题保持系统界面字。
+ * font-synthesis:none：Russo/站酷只有 400、Oswald 取 500–700，绝不合成假超粗；
+ * 中文展示体不用于小号正文，雅黑回退只在字体缺失或未覆盖的字符出现。 */
 :root {
-  --cv-heavy: "Bahnschrift", "Arial Black", "Segoe UI Black", "Microsoft YaHei UI", "Noto Sans SC", sans-serif;
+  --cv-display: "Russo One", "ZCOOL QingKe HuangYou", "Microsoft YaHei UI", "Noto Sans SC", sans-serif;
+  --cv-heavy: "Oswald", "Bahnschrift", "Microsoft YaHei UI", "Noto Sans SC", sans-serif;
   --cv-base: "Segoe UI", "Microsoft YaHei UI", "Noto Sans SC", system-ui, sans-serif;
   font-synthesis: none;
   /* 侧栏两套配色恒为墨柱：浅色主题下也不能变成浅灰条 */
@@ -381,8 +383,8 @@ button[data-observation-section-title='true'] {
 /* ============ 2a. 页标题：一枚红楔 + 粗墨标题 + 红条 ============ */
 [data-dashboard-main='true'] h1:not(.sr-only) {
   color: var(--cv-ink) !important;
-  font-family: var(--cv-heavy) !important;
-  font-weight: 900 !important;
+  font-family: var(--cv-display) !important;
+  font-weight: 400 !important; /* Russo One / 站酷原件只有常规一档，无合成粗体 */
   line-height: 1.2;
   letter-spacing: 0 !important;
   text-transform: uppercase;
@@ -418,11 +420,20 @@ button[data-observation-section-title='true'] {
 }
 [data-dashboard-main='true'] h2:not(.sr-only),
 [data-dashboard-main='true'] h3:not(.sr-only) {
-  font-weight: 800;
   letter-spacing: 0;
 }
-[data-dashboard-main='true'] h2:not(.sr-only) { line-height: 1.35; }
-[data-dashboard-main='true'] h3:not(.sr-only) { line-height: 1.45; }
+/* 分区大标题是中文展示体的入口：只抬到 18px，正文与小卡片标题不跟风变窄体。 */
+[data-dashboard-main='true'] h2:not(.sr-only) {
+  font-family: var(--cv-display);
+  font-size: 1.125rem !important;
+  font-weight: 400 !important;
+  line-height: 1.25;
+  letter-spacing: 0.015em;
+}
+[data-dashboard-main='true'] h3:not(.sr-only) {
+  font-weight: 800;
+  line-height: 1.45;
+}
 /* 真实日期、时间与数值字段统一超粗等宽数字；正文不改成等宽 */
 [data-dashboard-main='true'] time,
 [data-dashboard-main='true'] [data-numeric='true'],

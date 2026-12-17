@@ -278,7 +278,8 @@ html[data-cv-wedge='on'] .cv-poster .p-klinom {
   color: var(--cv-side-ink);
   transform: rotate(32deg);
   transform-origin: left top;
-  font-family: Arial, sans-serif;
+  font-family: var(--cv-display);
+  font-weight: 400;
 }
 html[data-cv-wedge='on'] .cv-poster .p-krasnym {
   bottom: 190px;
@@ -288,7 +289,8 @@ html[data-cv-wedge='on'] .cv-poster .p-krasnym {
   -webkit-text-stroke: 1.2px var(--cv-side-ink);
   transform: rotate(12deg);
   transform-origin: left top;
-  font-family: Impact, sans-serif;
+  font-family: var(--cv-display);
+  font-weight: 400;
 }
 html[data-cv-wedge='on'] .cv-poster .p-bey {
   bottom: 106px;
@@ -296,7 +298,8 @@ html[data-cv-wedge='on'] .cv-poster .p-bey {
   font-size: 28px;
   color: var(--cv-wedge);
   transform: rotate(12deg);
-  font-family: Impact, sans-serif;
+  font-family: var(--cv-display);
+  font-weight: 400;
 }
 /* 竖排 БЕЛЫХ 落在白圆里 → 用墨色（原稿也是墨字） */
 html[data-cv-wedge='on'] .cv-poster .p-belykh {
@@ -306,6 +309,8 @@ html[data-cv-wedge='on'] .cv-poster .p-belykh {
   color: #0c1117;
   transform: rotate(-90deg);
   transform-origin: right bottom;
+  font-family: var(--cv-heavy);
+  font-weight: 600;
   letter-spacing: 2px;
 }
 

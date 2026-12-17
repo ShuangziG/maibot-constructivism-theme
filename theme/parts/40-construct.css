@@ -140,7 +140,7 @@ html[data-cv-wedge='on'] [data-board-module-title='true']::before {
   border-right: 2px solid var(--cv-wedge);
   font-family: var(--cv-heavy);
   font-size: 0.6875rem;
-  font-weight: 900;
+  font-weight: 600;
   letter-spacing: 0.06em;
   line-height: 1;
   color: var(--cv-on-ink);
@@ -171,7 +171,7 @@ html[data-cv-wedge='on'] [data-observation-hero]::after {
   border-left: 2px solid var(--cv-ink);
   font-family: var(--cv-heavy);
   font-size: 0.6875rem;
-  font-weight: 900;
+  font-weight: 600;
   letter-spacing: 0.1em;
   color: var(--cv-ink-2);
   vertical-align: 0.15em;
@@ -198,7 +198,7 @@ html[data-cv-wedge='on'] [data-observation-home-head='true']::after {
   padding-left: 0.75rem;
   font-family: var(--cv-heavy);
   font-size: 0.625rem;
-  font-weight: 900;
+  font-weight: 600;
   letter-spacing: 0.18em;
   line-height: 1;
   color: var(--cv-ink-2);

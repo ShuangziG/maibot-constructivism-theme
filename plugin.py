@@ -33,10 +33,12 @@ from maibot_sdk.types import CONFIG_RELOAD_SCOPE_SELF
 
 try:
     from .et_config import SUPPORTED_CONFIG_VERSION, ConstructivistThemeConfig
+    from .et_fonts import load_font_css
     from .et_stylegate import gate_css, gate_preamble
     from .et_variants import build_preamble, resolve, variant_attrs
 except ImportError:  # 平铺加载兜底（真机 Runner 是包式加载）
     from et_config import SUPPORTED_CONFIG_VERSION, ConstructivistThemeConfig
+    from et_fonts import load_font_css
     from et_stylegate import gate_css, gate_preamble
     from et_variants import build_preamble, resolve, variant_attrs
 
@@ -109,7 +111,10 @@ class ConstructivistThemePlugin(MaiBotPlugin):
         return resolve(ap.accent, ap.paper, ap.density)
 
     def _build_style(self, variant: dict, wedge: str, motion: str) -> str:
-        """样式块 = 变量 preamble + 主题样式表，全部经「已选中」门控。"""
+        """样式块 = 内嵌 @font-face + 变量 preamble + 主题样式表。
+
+        字体资源本身无需选择器门控；使用字族的规则仍全部在「已选中」门控之下。
+        """
         css = load_theme_css()
         if wedge == "off":
             # 关掉红楔构图：把构成元素压平
@@ -125,7 +130,7 @@ class ConstructivistThemePlugin(MaiBotPlugin):
                 "html[data-cv-motion='calm'] *::after{"
                 "transition:none!important;animation:none!important}\n"
             )
-        return gate_preamble(build_preamble(variant)) + "\n" + gate_css(css)
+        return load_font_css() + gate_preamble(build_preamble(variant)) + "\n" + gate_css(css)
 
     @staticmethod
     def _strip_injections(html: str) -> str:

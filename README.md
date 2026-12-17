@@ -22,6 +22,21 @@
 
 <a href="https://raw.githubusercontent.com/ShuangziG/maibot-constructivism-theme/main/docs/images/webui-dark.png"><img src="https://raw.githubusercontent.com/ShuangziG/maibot-constructivism-theme/main/docs/images/webui-dark.png" width="880" alt="构成主义主题下的 MaiBot WebUI 首页（深色 · 炭黑）"></a>
 
+## 字体：海报感不只靠色块
+
+从 **v1.2.0** 起，主题把三款字体作为 WOFF2 内嵌在插件里。浏览页面时字库随主题加载，**目标设备不需要预先安装**；断网或换设备也仍是同一套字形。
+
+| 角色 | 字体 | 用在哪里 |
+|---|---|---|
+| 展示 · 品牌与海报字 | **Russo One** | `MAIBOT` 红牌、侧栏俄文海报字；方肩、厚重、有工业印刷感 |
+| 强调 · 数字与窄标签 | **Oswald** | 大号 KPI、进程号、`FLEET` 等模块编号与西文眉标；高窄紧凑，取 500–700 字重 |
+| 展示 · 中文大标题 | **站酷庆科黄油体** | “受管 Bot”等分区标题；高窄、刀刻感，保留约 9400 个完整字形 |
+| 基础 · 正文与操作 | 系统界面字体 | 说明文字、表格内容、输入框、按钮与小卡片标题；保持清晰，不用海报字排密集小字 |
+
+Russo One 与 Oswald 内嵌拉丁和西里尔字形；中文与拉丁混排时按字体栈逐字回退，所以“受管 Bot”里的中文和拉丁各自呈现对应的展示字形。正文、按钮和小号中文标题继续走 Segoe UI／微软雅黑等系统字体；极少数展示字未覆盖的字符与 Emoji 也由系统兜底。`font-synthesis` 保持关闭，不合成假超粗。
+
+三款字体按各自授权的 **SIL OFL 1.1** 随主题分发，授权正文与字体文件位于 [theme/fonts](theme/fonts)。为了不漏字，中文展示体保留完整字库：三份 WOFF2 合计约 **2.44 MiB**，宿主注入页约 **4.06 MB**。这是离线自包含与大字的体积取舍。
+
 ## 安装
 
 **插件市场**：在 MaiBot 的插件市场里搜索「构成主义」，点安装。
