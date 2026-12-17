@@ -76,7 +76,7 @@
   color: var(--cv-on-wedge);
   font-family: var(--cv-heavy);
   font-size: 0.625rem;
-  font-weight: 600;
+  font-weight: 900;
   letter-spacing: 0.22em;
   pointer-events: none;
 }
@@ -95,7 +95,7 @@
   color: var(--cv-ink) !important;
   font-family: var(--cv-display) !important;
   font-size: 1.125rem !important;
-  font-weight: 400 !important;
+  font-weight: 900 !important;
   letter-spacing: 0.06em !important;
   text-transform: uppercase;
   text-align: center;
@@ -178,10 +178,10 @@ html[data-cv-wedge='on'] [data-observation-chart='true'] .recharts-cartesian-axi
   stroke: var(--cv-ink) !important;
   stroke-width: 3 !important;
 }
-/* 刻度文字：窄体半粗 + 宽字距，像印刷标注；小字留出字怀便于读出数值 */
+/* 刻度文字：超粗窄体 + 宽字距，像印刷标注 */
 html[data-cv-wedge='on'] [data-observation-chart='true'] .recharts-cartesian-axis-tick-value {
   font-family: var(--cv-heavy) !important;
-  font-weight: 600 !important;
+  font-weight: 900 !important;
   letter-spacing: 0.1em !important;
   fill: var(--cv-ink) !important;
   text-transform: uppercase;
@@ -226,8 +226,14 @@ html[data-cv-wedge='on'] [data-board-grid='true'] {
 html[data-cv-wedge='on'] [data-board-divider='true'] {
   background: var(--cv-ink) !important;
   border: 0 !important;
-  height: 2px !important;
+  height: auto !important;
+  padding: 0.3125rem 0.625rem !important;
   opacity: 1 !important;
+  /* 状态卡把这根「分隔线」当内容行用（视觉/记忆/桌宠状态灯），
+     行内小字必须翻成纸白并压小一号，否则墨字压墨条看不见、塞不下 */
+  color: var(--cv-on-wedge) !important;
+  font-size: 0.6875rem !important;
+  line-height: 1.4 !important;
 }
 /* 模块头：墨底线，标题像栏目标题 */
 html[data-cv-wedge='on'] [data-board-module-head='true'] {
@@ -278,9 +284,9 @@ html[data-cv-wedge='on'] [data-observation-logo-plate='true'] {
   clip-path: polygon(0 0, 100% 0, calc(100% - 0.4rem) 100%, 0 100%);
   background: var(--cv-wedge) !important;
   color: var(--cv-on-wedge) !important;
-  font-family: var(--cv-display) !important;
-  font-weight: 400 !important;
-  letter-spacing: 0.04em !important;
+  font-family: var(--cv-heavy) !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.06em !important;
 }
 /* 通风条：改成印刷网点（概念图顶栏的颗粒感），不再是 egal 条纹 */
 html[data-cv-wedge='on'] [data-observation-brand-vent='true'] {
@@ -310,7 +316,7 @@ html[data-cv-wedge='on'] [data-observation-mode-label='true'] {
 html[data-cv-wedge='on'] [data-observation-count='true'] {
   font-family: var(--cv-heavy) !important;
   font-variant-numeric: tabular-nums;
-  font-weight: 700 !important;
+  font-weight: 900 !important;
   border: 1px solid var(--cv-side-line) !important;
   border-radius: 0 !important;
   padding-inline: 0.25rem !important;
@@ -423,7 +429,7 @@ html[data-cv-wedge='on'] [data-observation-sidebar='true']:not([data-collapsed='
   transform: rotate(180deg);
   font-family: var(--cv-heavy);
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: 900;
   letter-spacing: 0.2em;
   color: var(--cv-side-mute);
   opacity: 0.85;
@@ -441,7 +447,7 @@ html[data-cv-wedge='on'] [data-observation-sidebar='true']:not([data-collapsed='
   bottom: 14.2rem;
   font-family: var(--cv-heavy);
   font-size: 0.8125rem;
-  font-weight: 700;
+  font-weight: 900;
   letter-spacing: 0.08em;
   color: var(--cv-side-mute);
   opacity: 0.9;
@@ -459,7 +465,7 @@ html[data-cv-wedge='on'] [data-observation-sidebar='true']:not([data-collapsed='
   border-top: 1px solid var(--cv-side-line);
   font-family: var(--cv-heavy);
   font-size: 0.5625rem;
-  font-weight: 600;
+  font-weight: 900;
   letter-spacing: 0.14em;
   color: var(--cv-side-mute);
   text-transform: uppercase;

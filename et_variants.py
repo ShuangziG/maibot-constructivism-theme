@@ -198,8 +198,8 @@ def _color_block(c: dict[str, str], wedge: str, *, light: bool) -> str:
         f"--board-ink:{ink} !important;"
         f"--board-dim:{ink2} !important;"
         f"--board-accent:{ink} !important;"
-        f"--board-number-font:{_CONDENSED} !important;"
-        f"--board-code-font:{_CONDENSED} !important;"
+        f"--board-number-font:{_HEAVY} !important;"
+        f"--board-code-font:{_HEAVY} !important;"
         # 公共外壳层
         f"--surface-radius:0px !important;"
         f"--surface-frame-shadow:none !important;"
@@ -218,7 +218,7 @@ def _color_block(c: dict[str, str], wedge: str, *, light: bool) -> str:
         f"--list-hover-bg:{paper2} !important;"
         # 观察首页
         f"--obs-heading-font:{_DISPLAY} !important;"
-        f"--obs-plate-font:{_CONDENSED} !important;"
+        f"--obs-plate-font:{_HEAVY} !important;"
         f"--obs-edit:{ink} !important;"
         # 聊天气泡
         f"--chat-bubble-radius:0px !important;"
@@ -231,12 +231,14 @@ def _color_block(c: dict[str, str], wedge: str, *, light: bool) -> str:
 
 
 # 字体角色（文件在 theme/fonts，由 et_fonts.py 内嵌成 @font-face）：
-#   display   Russo One 方肩重字 + 站酷庆科黄油体，给品牌字标、页标题与状态大字；
-#   condensed Oswald 窄体工业字，给数字、编号、眉标；中文回退雅黑粗，小字不换展示体；
+#   display   中文展示体：思源黑体 Black 的子集（改名 CV Hei SC），含拉丁，
+#             所以中英混排的标题是同一套字形；只用在大标题与分区标题。
+#   condensed 窄体工业字：Sofia Sans Extra Condensed（可变 1–1000，带 tnum 与西里尔），
+#             给数字、编号、西文眉标、俄文海报字与品牌牌；中文回退雅黑。
 #   base      正文、表格内容、输入控件与按钮继续用清晰的系统界面字。
 # _HEAVY 是旧名：宿主看板变量与分片仍引用它，统一映射到窄体工业字，避免旧字体复活。
-_DISPLAY = '"Russo One","ZCOOL QingKe HuangYou","Microsoft YaHei UI","Noto Sans SC",sans-serif'
-_CONDENSED = '"Oswald","Bahnschrift","Microsoft YaHei UI","Noto Sans SC",sans-serif'
+_DISPLAY = '"CV Hei SC","Microsoft YaHei UI","Noto Sans SC",sans-serif'
+_CONDENSED = '"Sofia Sans Extra Condensed","Bahnschrift","Microsoft YaHei UI","Noto Sans SC",sans-serif'
 _HEAVY = _CONDENSED
 _BASE = '"Segoe UI","Microsoft YaHei UI","Noto Sans SC",system-ui,sans-serif'
 
@@ -257,8 +259,8 @@ def build_preamble(variant: dict[str, Any]) -> str:
         "--visual-blur-sm:0px !important;--visual-blur-md:0px !important;"
         "--visual-blur-lg:0px !important;"
         # 字体与字号
-        f'--cv-display:{_DISPLAY};--cv-heavy:{_CONDENSED};--cv-base:{_BASE};'
         f'--typography-font-family-base:{_BASE} !important;'
+        f'--cv-display:{_DISPLAY};--cv-heavy:{_CONDENSED};--cv-base:{_BASE};'
         f"--typography-font-size-xs:{0.75 * scale:.4f}rem !important;"
         f"--typography-font-size-sm:{0.875 * scale:.4f}rem !important;"
         f"--typography-font-size-base:{1 * scale:.4f}rem !important;"

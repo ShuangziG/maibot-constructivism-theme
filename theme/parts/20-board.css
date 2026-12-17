@@ -47,7 +47,7 @@
   color: var(--cv-ink-2) !important;
   font-family: var(--cv-heavy) !important;
   font-size: 0.6875rem !important;
-  font-weight: 600 !important; /* Oswald 600：窄卡片里的小号宽字距不糊成一条 */
+  font-weight: 900 !important;
   letter-spacing: 0.16em !important;
   text-transform: uppercase;
 }
@@ -67,11 +67,11 @@
   border-top: 2px solid var(--cv-ink) !important;
   border-bottom: 0 !important;
 }
-/* 大数字：Oswald 窄体粗数字（原件上限 700，不伪造 900） */
+/* 大数字：超粗等宽数字 */
 [data-board-number='true'] {
   font-family: var(--cv-heavy) !important;
   font-variant-numeric: tabular-nums;
-  font-weight: 700 !important;
+  font-weight: 900 !important;
   letter-spacing: -0.01em;
 }
 @container board (min-width: 56rem) {
@@ -102,18 +102,17 @@
   font-variant-numeric: tabular-nums;
 }
 [data-observation-usage-small='true'] > [data-board-number='true'] {
-  font-weight: 700 !important;
+  font-weight: 900 !important;
 }
 [data-board-label='true'] {
   color: var(--cv-ink-2) !important;
 }
 
 /* ============ 5b. 麦麦观察首页部件 ============ */
-/* 运行状态大字：与页标题同用展示体（中文站酷庆科黄油体 / 西文 Russo One）。
- * stopped 原生用 destructive 红，这里也用红（只有一种红）。 */
+/* 运行状态大字：超粗。stopped 原生用 destructive 红，这里也用红（只有一种红） */
 [data-observation-hero] {
   font-family: var(--cv-display) !important;
-  font-weight: 400 !important;
+  font-weight: 900 !important;
   text-transform: uppercase;
 }
 [data-observation-hero='running'] {
@@ -150,7 +149,7 @@
 [data-observation-version-value='true'] {
   font-family: var(--cv-heavy);
   font-variant-numeric: tabular-nums;
-  font-weight: 700;
+  font-weight: 900;
 }
 [data-observation-versions='true'] {
   border-right: 2px solid var(--cv-ink) !important;

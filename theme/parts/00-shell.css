@@ -5,16 +5,16 @@
  * 宿主管线把 token 写在 html 行内样式上，故覆盖一律 !important。
  */
 
-/* 三角字体分工（et_fonts.py 内嵌 WOFF2，不依赖网络或系统另装字体）：
- *   --cv-display  Russo One 方肩重字 / 站酷庆科黄油体：只给品牌字标、页标题、状态大字；
- *   --cv-heavy    Oswald 窄体工业字：给数字、编号、西文眉标与海报刻字；
- *                 （沿用旧变量名，历史规则和宿主看板 token 仍指向这一槽位。）
+/* 字体分工（et_fonts.py 内嵌 WOFF2，不依赖网络或系统另装字体）：
+ *   --cv-display  中文展示体 CV Hei SC（思源黑体 Black 的子集，含拉丁）：
+ *                 大标题与分区标题，中英混排是同一套字形；
+ *   --cv-heavy    窄体工业字 Sofia Sans Extra Condensed（可变 1–1000，带 tnum 与西里尔）：
+ *                 数字、编号、西文眉标、俄文海报字与品牌牌；
  *   --cv-base     正文、表格内容、输入、按钮与中文小标题保持系统界面字。
- * font-synthesis:none：Russo/站酷只有 400、Oswald 取 500–700，绝不合成假超粗；
- * 中文展示体不用于小号正文，雅黑回退只在字体缺失或未覆盖的字符出现。 */
+ * font-synthesis:none —— 两款内嵌字都是确定字重，绝不合成假超粗。 */
 :root {
-  --cv-display: "Russo One", "ZCOOL QingKe HuangYou", "Microsoft YaHei UI", "Noto Sans SC", sans-serif;
-  --cv-heavy: "Oswald", "Bahnschrift", "Microsoft YaHei UI", "Noto Sans SC", sans-serif;
+  --cv-display: "CV Hei SC", "Microsoft YaHei UI", "Noto Sans SC", sans-serif;
+  --cv-heavy: "Sofia Sans Extra Condensed", "Bahnschrift", "Microsoft YaHei UI", "Noto Sans SC", sans-serif;
   --cv-base: "Segoe UI", "Microsoft YaHei UI", "Noto Sans SC", system-ui, sans-serif;
   font-synthesis: none;
   /* 侧栏两套配色恒为墨柱：浅色主题下也不能变成浅灰条 */
@@ -384,7 +384,7 @@ button[data-observation-section-title='true'] {
 [data-dashboard-main='true'] h1:not(.sr-only) {
   color: var(--cv-ink) !important;
   font-family: var(--cv-display) !important;
-  font-weight: 400 !important; /* Russo One / 站酷原件只有常规一档，无合成粗体 */
+  font-weight: 900 !important;
   line-height: 1.2;
   letter-spacing: 0 !important;
   text-transform: uppercase;
@@ -420,20 +420,11 @@ button[data-observation-section-title='true'] {
 }
 [data-dashboard-main='true'] h2:not(.sr-only),
 [data-dashboard-main='true'] h3:not(.sr-only) {
+  font-weight: 800;
   letter-spacing: 0;
 }
-/* 分区大标题是中文展示体的入口：只抬到 18px，正文与小卡片标题不跟风变窄体。 */
-[data-dashboard-main='true'] h2:not(.sr-only) {
-  font-family: var(--cv-display);
-  font-size: 1.125rem !important;
-  font-weight: 400 !important;
-  line-height: 1.25;
-  letter-spacing: 0.015em;
-}
-[data-dashboard-main='true'] h3:not(.sr-only) {
-  font-weight: 800;
-  line-height: 1.45;
-}
+[data-dashboard-main='true'] h2:not(.sr-only) { font-family: var(--cv-display); line-height: 1.35; }
+[data-dashboard-main='true'] h3:not(.sr-only) { line-height: 1.45; }
 /* 真实日期、时间与数值字段统一超粗等宽数字；正文不改成等宽 */
 [data-dashboard-main='true'] time,
 [data-dashboard-main='true'] [data-numeric='true'],
