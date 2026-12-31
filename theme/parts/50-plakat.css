@@ -235,6 +235,10 @@ html[data-cv-wedge='on'] [data-board-divider='true'] {
   font-size: 0.6875rem !important;
   line-height: 1.4 !important;
 }
+/* 深色下 --cv-ink 翻成浅米色，状态灯标签字色同步翻回炭黑 */
+html.dark[data-cv-wedge='on'] [data-board-divider='true'] > span:has(> [data-status-light='true']) {
+  color: #15120F !important;
+}
 /* 模块头：墨底线，标题像栏目标题 */
 html[data-cv-wedge='on'] [data-board-module-head='true'] {
   border-bottom: 2px solid var(--cv-ink) !important;
